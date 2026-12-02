@@ -1,0 +1,185 @@
+{% extends "base.html" %}
+
+{% block title %}Explorer Dashboard — Stellar Archive{% endblock %}
+
+{% block content %}
+<div
+    id="dashboardRoot"
+    data-chart='{{ chart_data | tojson }}'
+    data-has-cached-advice="{{ 'true' if cached_advice else 'false' }}"
+>
+    <section class="dash-head">
+        <div>
+            <span class="pill-badge">MISSION CONTROL &amp; ANALYTICS</span>
+            <h1>Welcome, {{ session.get('username') }}</h1>
+            <p class="page-sub">Track your astronomy mastery, inspect weak areas, and review AI recommendations.</p>
+        </div>
+        <div class="dash-head-actions">
+            <a href="{{ url_for('encyclopedia.topics') }}" class="btn btn-secondary btn-sm">Open Encyclopedia</a>
+            <a href="{{ url_for('quiz.hub') }}" class="btn btn-primary btn-sm">Launch Quiz &rarr;</a>
+        </div>
+    </section>
+
+    <!-- 4 KPI Cards -->
+    <section class="kpi-grid">
+        <div class="kpi-card">
+            <span class="kpi-label">Quizzes Completed</span>
+            <strong class="kpi-value text-cyan">{{ totals.total_quizzes }}</strong>
+        </div>
+        <div class="kpi-card">
+            <span class="kpi-label">Average Score</span>
+            <strong class="kpi-value text-gold">{{ totals.avg_score }}%</strong>
+        </div>
+        <div class="kpi-card">
+            <span class="kpi-label">Lessons Read</span>
+            <strong class="kpi-value text-emerald">{{ total_read }} / {{ total_lessons }}</strong>
+        </div>
+        <div class="kpi-card">
+            <span class="kpi-label">Assessments Passed</span>
+            <strong class="kpi-value text-purple">{{ totals.passed_assessments }}</strong>
+        </div>
+    </section>
+
+    <!-- AI Study Advisor -->
+    <section class="advisor-card">
+        <div class="advisor-top">
+            <div>
+                <span class="feature-tag tag-cyan">AI LEARNING RECOMMENDATIONS</span>
+                <h2>Your Personalized Cosmic Study Plan</h2>
+            </div>
+            <button type="button" id="refreshAdviceBtn" class="btn btn-secondary btn-sm">
+                &#10024; Refresh Advice
+            </button>
+        </div>
+        <div class="advisor-body" id="aiAdviceBox">
+            {% if cached_advice %}
+                <pre class="advice-text">{{ cached_advice }}</pre>
+            {% else %}
+                <p class="advice-loading">Analyzing your scores with Gemini AI...</p>
+            {% endif %}
+        </div>
+    </section>
+
+    <!-- Chart.js Visualizations -->
+    <section class="charts-grid">
+        <div class="chart-card">
+            <h3>Average Score by Topic (%)</h3>
+            <p class="chart-sub">Compare your mastery across all 5 astronomy pillars.</p>
+            <div class="chart-canvas-wrap">
+                <canvas id="topicBarChart"></canvas>
+            </div>
+        </div>
+
+        <div class="chart-card">
+            <h3>Recent Quiz Score Trend</h3>
+            <p class="chart-sub">Your last {{ chart_data.trend_scores | length }} completed quizzes.</p>
+            {% if chart_data.trend_scores %}
+                <div class="chart-canvas-wrap">
+                    <canvas id="trendLineChart"></canvas>
+                </div>
+            {% else %}
+                <div class="chart-empty">
+                    Complete your first quiz in the <a href="{{ url_for('quiz.hub') }}">Quiz Hub</a> to unlock your score trend graph!
+                </div>
+            {% endif %}
+        </div>
+    </section>
+
+    <!-- Topic Progress Grid -->
+    <section class="section-block">
+        <div class="section-header">
+            <h2>Topic Progression &amp; Unlocks</h2>
+            <p>Pass Assessment Quizzes (60%+) to unlock higher difficulty levels.</p>
+        </div>
+
+        <div class="dash-topics-grid">
+            {% for t in topic_cards %}
+                <div class="dash-topic-card">
+                    <div class="dash-topic-top">
+                        <h3>{{ t.name }}</h3>
+                        <span class="unlocked-pill">{{ t.unlocked_level }}</span>
+                    </div>
+
+                    <div class="mini-progress-wrap">
+                        <div class="mini-progress-label">
+                            <span>Lessons Read</span>
+                            <span>{{ t.read_count }}/3</span>
+                        </div>
+                        <div class="mini-progress-bar">
+                            <div class="mini-progress-fill progress-{{ t.read_count }}"></div>
+                        </div>
+                    </div>
+
+                    <div class="dash-topic-foot">
+                        <span class="dash-avg">
+                            Avg Score:
+                            <strong>{{ t.avg_pct ~ '%' if t.avg_pct is not none else 'No quizzes' }}</strong>
+                        </span>
+                        <a href="{{ url_for('quiz.hub', topic=t.slug) }}" class="btn btn-secondary btn-sm">Quiz &rarr;</a>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    </section>
+
+    <!-- Recent Quiz History Table -->
+    <section class="section-block">
+        <div class="section-header">
+            <h2>Recent Quiz History</h2>
+            <p>Click Review on any past attempt to inspect answers and AI explanations.</p>
+        </div>
+
+        {% if recent_attempts %}
+            <div class="history-table-wrap">
+                <table class="history-table">
+                    <thead>
+                        <tr>
+                            <th>Topic</th>
+                            <th>Level</th>
+                            <th>Mode</th>
+                            <th>Score</th>
+                            <th>Time</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for r in recent_attempts %}
+                            <tr>
+                                <td><strong>{{ r.topic_name }}</strong></td>
+                                <td>{{ r.difficulty }}</td>
+                                <td>
+                                    <span class="mode-badge">
+                                        {{ 'AI Quiz' if r.used_ai else ('Assessment' if r.mode == 'assessment' else 'Practice') }}
+                                    </span>
+                                </td>
+                                <td><strong>{{ r.score }}/{{ r.total_questions }}</strong> ({{ r.percentage }}%)</td>
+                                <td>{{ r.time_taken_seconds // 60 }}m {{ '%02d' % (r.time_taken_seconds % 60) }}s</td>
+                                <td>
+                                    {% if r.passed %}
+                                        <span class="status-pill status-done">Passed</span>
+                                    {% else %}
+                                        <span class="status-pill status-miss">Needs Review</span>
+                                    {% endif %}
+                                </td>
+                                <td>
+                                    <a href="{{ url_for('quiz.results', attempt_id=r.id) }}" class="btn btn-secondary btn-sm">Review</a>
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        {% else %}
+            <div class="tactile-card">
+                <p>No completed quizzes yet. Head to the <a href="{{ url_for('quiz.hub') }}">Quiz Hub</a> to start your first challenge!</p>
+            </div>
+        {% endif %}
+    </section>
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+<script src="{{ url_for('static', filename='js/charts.js') }}"></script>
+{% endblock %}

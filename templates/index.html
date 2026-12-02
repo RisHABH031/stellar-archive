@@ -1,0 +1,99 @@
+{% extends "base.html" %}
+
+{% block title %}Stellar Archive — Master Astronomy Step by Step{% endblock %}
+
+{% block content %}
+<section class="hero-card">
+    <div class="hero-content">
+        <span class="pill-badge">AI-POWERED ASTRONOMY ACADEMY</span>
+        <h1>Explore the Universe. <span class="highlight-cyan">Test Your Mastery.</span></h1>
+        <p class="hero-subtitle">
+            Read structured space lessons enriched with NASA imagery, challenge yourself with timed
+            <strong>15-question AI quizzes</strong>, and unlock Beginner to Advanced levels one topic at a time.
+        </p>
+
+        <div class="hero-cta">
+            {% if session.get('user_id') %}
+                <a href="/topics" class="btn btn-primary btn-lg">Explore Encyclopedia</a>
+                <a href="/quiz" class="btn btn-gold btn-lg">Enter Quiz Hub</a>
+            {% else %}
+                <a href="{{ url_for('auth.register') }}" class="btn btn-primary btn-lg">Start Learning Free</a>
+                <a href="{{ url_for('auth.login') }}" class="btn btn-secondary btn-lg">I Have an Account</a>
+            {% endif %}
+        </div>
+
+        <div class="hero-stats">
+            <div class="stat-chip"><strong>5</strong> Core Space Topics</div>
+            <div class="stat-chip"><strong>15</strong> Questions / Timed Quiz</div>
+            <div class="stat-chip"><strong>3</strong> Mastery Tiers</div>
+        </div>
+    </div>
+
+    <div class="hero-visual" aria-hidden="true">
+        <div class="orbit-badge">
+            <svg width="190" height="190" viewBox="0 0 200 200" fill="none">
+                <circle cx="100" cy="100" r="82" stroke="#253256" stroke-width="2" stroke-dasharray="6 6"/>
+                <circle cx="100" cy="100" r="56" stroke="#38BDF8" stroke-width="2" opacity="0.4"/>
+                <circle cx="100" cy="100" r="38" fill="url(#planetGrad)"/>
+                <ellipse cx="100" cy="100" rx="68" ry="18" transform="rotate(-18 100 100)" stroke="#FBBF24" stroke-width="5" stroke-linecap="round"/>
+                <circle cx="165" cy="48" r="7" fill="#34D399"/>
+                <circle cx="35" cy="145" r="5" fill="#F472B6"/>
+                <defs>
+                    <linearGradient id="planetGrad" x1="62" y1="62" x2="138" y2="138" gradientUnits="userSpaceOnUse">
+                        <stop stop-color="#38BDF8"/>
+                        <stop offset="1" stop-color="#6366F1"/>
+                    </linearGradient>
+                </defs>
+            </svg>
+        </div>
+    </div>
+</section>
+
+<section class="section-block">
+    <div class="section-header">
+        <h2>How Stellar Archive Works</h2>
+        <p>Built for structured progression—not random trivia.</p>
+    </div>
+
+    <div class="feature-grid">
+        <div class="tactile-card">
+            <div class="feature-tag tag-cyan">01 &bull; LEARN</div>
+            <h3>Tiered Space Encyclopedia</h3>
+            <p>Every topic is divided into Beginner, Intermediate, and Advanced readings paired with real NASA photographs.</p>
+        </div>
+        <div class="tactile-card">
+            <div class="feature-tag tag-gold">02 &bull; ASSESS</div>
+            <h3>AI Quiz vs. Practice Bank</h3>
+            <p>Take timed 15-question Gemini AI assessments (10/12/15 min) to unlock higher levels, or revise anytime in Practice Bank.</p>
+        </div>
+        <div class="tactile-card">
+            <div class="feature-tag tag-emerald">03 &bull; IMPROVE</div>
+            <h3>AI Explanations & Advice</h3>
+            <p>Made a mistake? Ask AI why your specific answer was wrong and get tailored study recommendations on your dashboard.</p>
+        </div>
+    </div>
+</section>
+
+<section class="section-block">
+    <div class="section-header">
+        <h2>Cosmic Curriculum</h2>
+        <p>Five essential pillars of astronomy waiting to be unlocked.</p>
+    </div>
+
+    <div class="topics-grid">
+        {% for topic in topics %}
+            <div class="topic-card" style="--topic-accent: {{ topic.accent_color }};">
+                <div class="topic-top">
+                    <span class="topic-badge">{{ topic.icon | replace('-', ' ') | title }}</span>
+                    <span class="level-dot">3 Levels</span>
+                </div>
+                <h3>{{ topic.name }}</h3>
+                <p>{{ topic.description }}</p>
+                <div class="topic-footer">
+                    <a href="/topics" class="btn btn-secondary btn-sm">Open Topic &rarr;</a>
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

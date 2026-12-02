@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+
+{% block title %}Space Encyclopedia — Stellar Archive{% endblock %}
+
+{% block content %}
+<section class="page-head">
+    <span class="pill-badge">HYBRID SPACE ENCYCLOPEDIA</span>
+    <h1>Explore the Cosmos by Difficulty</h1>
+    <p class="page-sub">Study Beginner, Intermediate, and Advanced lessons paired with real NASA mission imagery.</p>
+</section>
+
+<!-- NASA Astronomy Picture of the Day -->
+<section class="apod-card">
+    <div class="apod-media">
+        <img src="{{ apod.image_url }}" alt="{{ apod.title }}" loading="lazy">
+    </div>
+    <div class="apod-body">
+        <div class="apod-meta">
+            <span class="feature-tag tag-gold">NASA DAILY HIGHLIGHT</span>
+            {% if apod.date %}
+                <span class="apod-date">{{ apod.date }}</span>
+            {% endif %}
+        </div>
+        <h2>{{ apod.title }}</h2>
+        <p class="apod-desc">{{ apod.explanation[:340] }}{% if apod.explanation|length > 340 %}...{% endif %}</p>
+        <div class="apod-footer">
+            <span class="apod-credit">Credit: {{ apod.credit }}</span>
+            <a href="{{ apod.source_url }}" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">View on NASA &nearr;</a>
+        </div>
+    </div>
+</section>
+
+<!-- Topics Grid -->
+<section class="section-block">
+    <div class="section-header">
+        <h2>Select a Cosmic Topic</h2>
+        <p>Read the lessons before challenging the 15-question timed assessments.</p>
+    </div>
+
+    <div class="topics-grid">
+        {% for topic in topics %}
+            {% set prog = progress_map.get(topic.id) %}
+            <div class="topic-card" style="--topic-accent: {{ topic.accent_color }};">
+                <div>
+                    <div class="topic-top">
+                        <span class="topic-badge">{{ topic.icon | replace('-', ' ') | title }}</span>
+                        {% if prog %}
+                            <span class="level-dot">Unlocked: {{ prog.unlocked_level }}</span>
+                        {% else %}
+                            <span class="level-dot">3 Levels</span>
+                        {% endif %}
+                    </div>
+                    <h3>{{ topic.name }}</h3>
+                    <p>{{ topic.description }}</p>
+                </div>
+
+                <div>
+                    {% if prog %}
+                        <div class="mini-progress-wrap">
+                            <div class="mini-progress-label">
+                                <span>Reading Progress</span>
+                                <span>{{ prog.read_count }}/3 Lessons</span>
+                            </div>
+                            <div class="mini-progress-bar">
+                                <div class="mini-progress-fill progress-{{ prog.read_count }}"></div>
+                            </div>
+                        </div>
+                    {% endif %}
+
+                    <div class="topic-actions">
+                        <a href="{{ url_for('encyclopedia.topic_detail', slug=topic.slug) }}" class="btn btn-primary btn-sm btn-full">
+                            Open Lessons &rarr;
+                        </a>
+                    </div>
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

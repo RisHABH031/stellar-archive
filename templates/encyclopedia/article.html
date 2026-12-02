@@ -1,0 +1,111 @@
+{% extends "base.html" %}
+
+{% block title %}{{ topic.name }} ({{ current_level }}) — Stellar Archive{% endblock %}
+
+{% block content %}
+<div class="breadcrumb">
+    <a href="{{ url_for('encyclopedia.topics') }}">&larr; Back to Space Encyclopedia</a>
+</div>
+
+<section class="article-hero" style="--topic-accent: {{ topic.accent_color }};">
+    <div class="article-hero-top">
+        <span class="topic-badge">{{ topic.name }}</span>
+        {% if is_current_read %}
+            <span class="status-pill status-done">&#10003; Lesson Completed</span>
+        {% endif %}
+    </div>
+    <h1>{{ article.title }}</h1>
+    <p class="article-summary">{{ article.summary }}</p>
+
+    <!-- Tactile Difficulty Tabs -->
+    <div class="difficulty-tabs">
+        {% for lvl in levels %}
+            {% set lvl_read = user_progress and user_progress[lvl.lower() ~ '_read'] %}
+            <a href="{{ url_for('encyclopedia.topic_detail', slug=topic.slug, level=lvl) }}"
+               class="diff-tab {% if lvl == current_level %}active{% endif %}">
+                <span>{{ lvl }}</span>
+                {% if lvl_read %}
+                    <span class="tab-check" title="Completed">&#10003;</span>
+                {% endif %}
+            </a>
+        {% endfor %}
+    </div>
+</section>
+
+<div class="article-layout">
+    <!-- Main Lesson Column -->
+    <article class="lesson-card">
+        <div class="lesson-prose">
+            {% for para in paragraphs %}
+                <p>{{ para }}</p>
+            {% endfor %}
+        </div>
+
+        <div class="key-facts-box">
+            <h3>Key Cosmic Facts</h3>
+            <ul>
+                {% for fact in key_facts %}
+                    <li>{{ fact }}</li>
+                {% endfor %}
+            </ul>
+        </div>
+
+        <div class="lesson-actions">
+            {% if session.get('user_id') %}
+                {% if not is_current_read %}
+                    <form method="POST" action="{{ url_for('encyclopedia.mark_read', slug=topic.slug) }}">
+                        <input type="hidden" name="difficulty" value="{{ current_level }}">
+                        <button type="submit" class="btn btn-emerald btn-lg">
+                            &#10003; Mark {{ current_level }} Lesson Complete
+                        </button>
+                    </form>
+                {% else %}
+                    <span class="completed-banner">&#10003; You have completed this {{ current_level }} lesson.</span>
+                {% endif %}
+            {% else %}
+                <a href="{{ url_for('quiz.hub', topic=topic.slug, level=current_level) }}" class="btn btn-gold btn-lg">
+                    Take {{ current_level }} Quiz &rarr;
+                </a>
+            {% endif %}
+
+            {% if is_quiz_unlocked %}
+                <a href="{{ url_for('quiz.hub', topic=topic.slug, level=current_level) }}" class="btn btn-gold btn-lg">
+                    Take {{ current_level }} Quiz &rarr;
+                </a>
+            {% else %}
+                <span class="locked-note">
+                    &#128274; Pass the previous level's AI Quiz (60%+) to unlock the {{ current_level }} assessment.
+                </span>
+            {% endif %}
+        </div>
+    </article>
+
+    <!-- Live NASA Imagery Sidebar -->
+    <aside class="nasa-sidebar">
+        <div class="sidebar-card">
+            <span class="feature-tag tag-cyan">NASA IMAGE ARCHIVE</span>
+            <h3>Real Space Imagery</h3>
+            <p class="sidebar-sub">Fetched live from NASA's public media library for <strong>{{ topic.name }}</strong>.</p>
+
+            {% if nasa_images %}
+                <div class="nasa-gallery">
+                    {% for img in nasa_images %}
+                        <div class="nasa-item">
+                            <img src="{{ img.image_url }}" alt="{{ img.title }}" loading="lazy">
+                            <div class="nasa-item-body">
+                                <h4>{{ img.title }}</h4>
+                                <p>{{ img.description }}</p>
+                                {% if img.nasa_id %}
+                                    <span class="nasa-id">NASA ID: {{ img.nasa_id }}</span>
+                                {% endif %}
+                            </div>
+                        </div>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <p class="empty-nasa">NASA gallery images are temporarily unavailable offline. Lesson content remains fully accessible.</p>
+            {% endif %}
+        </div>
+    </aside>
+</div>
+{% endblock %}

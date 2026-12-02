@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Stellar Archive — AI Astronomy Learning{% endblock %}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    {% block extra_head %}{% endblock %}
+</head>
+<body>
+    <div class="cosmos-bg" aria-hidden="true"></div>
+
+    <header class="navbar">
+        <div class="container nav-inner">
+            <a href="{{ url_for('index') }}" class="brand">
+                <span class="brand-icon" aria-hidden="true">
+                    <svg width="34" height="34" viewBox="0 0 36 36" fill="none">
+                        <circle cx="18" cy="18" r="10" fill="#38BDF8"/>
+                        <circle cx="15" cy="15" r="3" fill="#BAE6FD" opacity="0.7"/>
+                        <ellipse cx="18" cy="18" rx="16" ry="5.5" transform="rotate(-22 18 18)" stroke="#FBBF24" stroke-width="2.6" stroke-linecap="round"/>
+                    </svg>
+                </span>
+                <span class="brand-text">Stellar<span>Archive</span></span>
+            </a>
+
+            <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+                <span></span><span></span><span></span>
+            </button>
+
+            <nav class="nav-links" id="navLinks">
+                <a href="{{ url_for('index') }}" class="nav-link {% if request.path == '/' %}active{% endif %}">Home</a>
+                <a href="{{ url_for('encyclopedia.topics') }}" class="nav-link {% if request.path.startswith('/topics') %}active{% endif %}">Encyclopedia</a>
+                <a href="{{ url_for('quiz.hub') }}" class="nav-link {% if request.path.startswith('/quiz') %}active{% endif %}">Quiz Hub</a>
+                {% if session.get('user_id') %}
+                    <a href="{{ url_for('dashboard.index') }}" class="nav-link {% if request.path.startswith('/dashboard') %}active{% endif %}">Dashboard</a>
+                {% endif %}
+
+                <div class="nav-actions">
+                    {% if session.get('user_id') %}
+                        <span class="user-pill">
+                            <span class="user-dot"></span>
+                            {{ session.get('username') }}
+                        </span>
+                        <a href="{{ url_for('auth.logout') }}" class="btn btn-secondary btn-sm">Logout</a>
+                    {% else %}
+                        <a href="{{ url_for('auth.login') }}" class="btn btn-secondary btn-sm">Log In</a>
+                        <a href="{{ url_for('auth.register') }}" class="btn btn-primary btn-sm">Get Started</a>
+                    {% endif %}
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <div class="container">
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    <div class="flash-stack">
+                        {% for category, message in messages %}
+                            <div class="flash flash-{{ category }}">
+                                <span>{{ message }}</span>
+                                <button type="button" class="flash-close" onclick="this.parentElement.remove()">&times;</button>
+                            </div>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+            {% endwith %}
+
+            {% block content %}{% endblock %}
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container footer-inner">
+            <p><strong>Stellar Archive</strong> &bull; AI-Powered Astronomy Learning Platform</p>
+            <p class="footer-sub">Explore the cosmos. Pass levels. Track your mastery.</p>
+        </div>
+    </footer>
+
+    {% if session.get('user_id') and request.endpoint != 'quiz.take_quiz' %}
+        <div class="astro-chat-widget" id="astroChatWidget">
+            <div class="chat-panel" id="chatPanel" hidden>
+                <div class="chat-header">
+                    <div>
+                        <strong>Astro Guide AI</strong>
+                        <span class="chat-sub">Astronomy Doubt Solver</span>
+                    </div>
+                    <div class="chat-header-actions">
+                        <button type="button" id="chatClearBtn" title="Clear chat">Clear</button>
+                        <button type="button" id="chatCloseBtn" aria-label="Close chat">&times;</button>
+                    </div>
+                </div>
+
+                <div class="chat-messages" id="chatMessages">
+                    <div class="chat-msg bot">
+                        Hi {{ session.get('username') }}! Stuck on black holes, star lifecycles, or Kepler's laws? Ask me anything about space!
+                    </div>
+                </div>
+
+                <div class="chat-quick-chips">
+                    <button type="button" class="chat-chip">What is an event horizon?</button>
+                    <button type="button" class="chat-chip">Why is Venus hotter than Mercury?</button>
+                    <button type="button" class="chat-chip">How do stars die?</button>
+                </div>
+
+                <form class="chat-form" id="chatForm">
+                    <input
+                        type="text"
+                        id="chatInput"
+                        placeholder="Ask an astronomy doubt..."
+                        maxlength="500"
+                        required
+                    >
+                    <button type="submit" class="btn btn-primary btn-sm" id="chatSendBtn">Send</button>
+                </form>
+            </div>
+
+            <button type="button" class="chat-launcher btn btn-primary" id="chatToggleBtn">
+                &#10024; Ask Astro AI
+            </button>
+        </div>
+        <script src="{{ url_for('static', filename='js/chat.js') }}"></script>
+    {% endif %}
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+    {% block extra_scripts %}{% endblock %}
+</body>
+</html>

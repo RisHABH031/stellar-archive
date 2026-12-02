@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+
+{% block title %}Create Account — Stellar Archive{% endblock %}
+
+{% block content %}
+<div class="auth-wrapper">
+    <div class="auth-card">
+        <div class="auth-header">
+            <span class="pill-badge">NEW EXPLORER REGISTRATION</span>
+            <h1>Join Stellar Archive</h1>
+            <p>Track quiz scores, unlock higher levels, and learn with AI.</p>
+        </div>
+
+        <form method="POST" class="auth-form">
+            <div class="form-group">
+                <label for="username">Username</label>
+                <input
+                    type="text"
+                    id="username"
+                    name="username"
+                    value="{{ username or '' }}"
+                    placeholder="Minimum 3 characters"
+                    minlength="3"
+                    required
+                    autofocus
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="email">Email Address</label>
+                <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    value="{{ email or '' }}"
+                    placeholder="you@example.com"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="password">Password</label>
+                <div class="password-wrap">
+                    <input
+                        type="password"
+                        id="password"
+                        name="password"
+                        placeholder="Minimum 6 characters"
+                        minlength="6"
+                        required
+                    >
+                    <button type="button" class="toggle-pass" data-target="password">Show</button>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="confirm_password">Confirm Password</label>
+                <div class="password-wrap">
+                    <input
+                        type="password"
+                        id="confirm_password"
+                        name="confirm_password"
+                        placeholder="Re-enter your password"
+                        minlength="6"
+                        required
+                    >
+                    <button type="button" class="toggle-pass" data-target="confirm_password">Show</button>
+                </div>
+            </div>
+
+            <button type="submit" class="btn btn-emerald btn-full btn-lg">Create Free Account</button>
+        </form>
+
+        <p class="auth-switch">
+            Already have an account? <a href="{{ url_for('auth.login') }}">Log in here</a>
+        </p>
+    </div>
+</div>
+{% endblock %}

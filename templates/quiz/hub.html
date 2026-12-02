@@ -1,0 +1,122 @@
+{% extends "base.html" %}
+
+{% block title %}Quiz Hub — Stellar Archive{% endblock %}
+
+{% block content %}
+<section class="page-head">
+    <span class="pill-badge">ASSESSMENT &amp; PRACTICE CENTER</span>
+    <h1>Launch a Space Quiz</h1>
+    <p class="page-sub">Pass timed Assessment Quizzes (60%+) to unlock higher levels, or sharpen skills in the Practice Bank.</p>
+</section>
+
+{% if active_attempt %}
+    <div class="resume-banner">
+        <div>
+            <strong>Unfinished Quiz Detected:</strong>
+            {{ active_attempt.topic_name }} ({{ active_attempt.difficulty }} &bull; {{ active_attempt.mode | title }})
+        </div>
+        <a href="{{ url_for('quiz.take_quiz', attempt_id=active_attempt.id) }}" class="btn btn-gold btn-sm">
+            Resume Quiz &rarr;
+        </a>
+    </div>
+{% endif %}
+
+<!-- Mode Explanation Cards -->
+<div class="mode-grid">
+    <div class="tactile-card mode-info-card">
+        <span class="feature-tag tag-gold">AI QUIZ (ASSESSMENT MODE)</span>
+        <h3>Unlock Higher Tiers</h3>
+        <p>Timed 15-question test (10 / 12 / 15 min). Score <strong>60% or higher</strong> to unlock the next difficulty for that topic.</p>
+    </div>
+    <div class="tactile-card mode-info-card">
+        <span class="feature-tag tag-cyan">PRACTICE BANK</span>
+        <h3>Curated Self-Revision</h3>
+        <p>Practice from the verified SQLite question bank anytime without locking restrictions or impacting tier unlocks.</p>
+    </div>
+</div>
+
+<!-- Topic Quiz Launchers -->
+<section class="section-block">
+    <div class="section-header">
+        <h2>Choose Topic, Level &amp; Mode</h2>
+        <p>Assessment Mode generates <strong>15 fresh questions using Gemini AI</strong> (with automatic fallback to our curated bank).</p>
+    </div>
+
+    <div class="quiz-topic-list">
+        {% for topic in topics %}
+            {% set unlocked = unlocked_map.get(topic.id, 'Beginner') %}
+            {% set unlocked_idx = levels.index(unlocked) %}
+
+            <div class="quiz-topic-card {% if topic.slug == preselect_topic %}highlighted-topic{% endif %}">
+                <div class="quiz-topic-head">
+                    <div>
+                        <span class="topic-badge">{{ topic.icon | replace('-', ' ') | title }}</span>
+                        <h2>{{ topic.name }}</h2>
+                        <p class="quiz-topic-desc">{{ topic.description }}</p>
+                    </div>
+                    <span class="unlocked-pill">Highest Unlocked: {{ unlocked }}</span>
+                </div>
+
+                <div class="quiz-levels-grid">
+                    {% for lvl in levels %}
+                        {% set lvl_idx = loop.index0 %}
+                        {% set is_unlocked = lvl_idx <= unlocked_idx %}
+                        {% set best_pct = best_map.get((topic.id, lvl)) %}
+                        {% set mins = (time_limits[lvl] // 60) %}
+
+                        <div class="level-box {% if not is_unlocked %}level-locked{% endif %}">
+                            <div class="level-box-top">
+                                <strong>{{ lvl }}</strong>
+                                <span class="timer-tag">{{ mins }} min</span>
+                            </div>
+
+                            <div class="level-box-meta">
+                                {% if best_pct is not none %}
+                                    <span>Best Assessment: <strong>{{ best_pct }}%</strong></span>
+                                {% elif is_unlocked %}
+                                    <span>Ready to attempt</span>
+                                {% else %}
+                                    <span>&#128274; Pass {{ levels[lvl_idx - 1] }} (60%+)</span>
+                                {% endif %}
+                            </div>
+
+                            <div class="level-box-actions">
+                                {% if is_unlocked %}
+                                    <form method="POST" action="{{ url_for('quiz.start') }}" class="ai-quiz-form">
+                                        <input type="hidden" name="topic_slug" value="{{ topic.slug }}">
+                                        <input type="hidden" name="difficulty" value="{{ lvl }}">
+                                        <input type="hidden" name="mode" value="assessment">
+                                        <button type="submit" class="btn btn-gold btn-sm btn-full">
+                                            Start Assessment
+                                        </button>
+                                    </form>
+                                {% else %}
+                                    <button type="button" class="btn btn-secondary btn-sm btn-full btn-disabled" disabled>
+                                        &#128274; Locked
+                                    </button>
+                                {% endif %}
+
+                                <form method="POST" action="{{ url_for('quiz.start') }}">
+                                    <input type="hidden" name="topic_slug" value="{{ topic.slug }}">
+                                    <input type="hidden" name="difficulty" value="{{ lvl }}">
+                                    <input type="hidden" name="mode" value="practice">
+                                    <button type="submit" class="btn btn-secondary btn-sm btn-full">
+                                        Practice Bank
+                                    </button>
+                                </form>
+                            </div>
+                        </div>
+                    {% endfor %}
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+</section>
+<div class="ai-loading-overlay" id="aiLoadingOverlay" hidden>
+    <div class="ai-loading-box">
+        <div class="cosmic-spinner"></div>
+        <h3>Consulting Gemini AI...</h3>
+        <p>Generating 15 cosmic questions tailored to your level. This takes ~4–7 seconds.</p>
+    </div>
+</div>
+{% endblock %}

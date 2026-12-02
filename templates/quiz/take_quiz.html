@@ -1,0 +1,94 @@
+{% extends "base.html" %}
+
+{% block title %}Quiz: {{ attempt.topic_name }} ({{ attempt.difficulty }}) — Stellar Archive{% endblock %}
+
+{% block content %}
+<div class="quiz-arena">
+    <!-- Sticky HUD -->
+    <div class="quiz-hud">
+        <div class="hud-left">
+            <span class="pill-badge">{{ attempt.mode | upper }} &bull; {{ attempt.difficulty | upper }}</span>
+            <h1>{{ attempt.topic_name }}</h1>
+        </div>
+        <div class="hud-right">
+            <div class="hud-stat">
+                <span class="hud-label">Answered</span>
+                <strong id="answeredCounter">0 / {{ questions | length }}</strong>
+            </div>
+            <div class="hud-timer" id="timerBox">
+                <span class="hud-label">Time Left</span>
+                <strong id="timerDisplay">--:--</strong>
+            </div>
+        </div>
+    </div>
+
+    <!-- 1-15 Question Navigator -->
+    <div class="navigator-card">
+        <div class="navigator-strip" id="navigatorStrip">
+            {% for q in questions %}
+                <button
+                    type="button"
+                    class="nav-pill {% if loop.first %}current{% endif %}"
+                    data-target="{{ loop.index }}"
+                >
+                    {{ loop.index }}
+                </button>
+            {% endfor %}
+        </div>
+    </div>
+
+    <!-- Quiz Form -->
+    <form
+        id="quizForm"
+        method="POST"
+        action="{{ url_for('quiz.submit_quiz', attempt_id=attempt.id) }}"
+        data-remaining-seconds="{{ remaining_seconds }}"
+        data-total-questions="{{ questions | length }}"
+    >
+        {% for q in questions %}
+            <div class="question-slide {% if loop.first %}active{% endif %}" data-question="{{ loop.index }}">
+                <div class="question-meta">
+                    <span>Question {{ loop.index }} of {{ questions | length }}</span>
+                </div>
+                <h2 class="question-title">{{ q.question_text }}</h2>
+
+                <div class="options-stack">
+                    <label class="option-card">
+                        <input type="radio" name="answer_{{ q.question_order }}" value="A" data-qnum="{{ loop.index }}">
+                        <span class="option-letter">A</span>
+                        <span class="option-text">{{ q.option_a }}</span>
+                    </label>
+                    <label class="option-card">
+                        <input type="radio" name="answer_{{ q.question_order }}" value="B" data-qnum="{{ loop.index }}">
+                        <span class="option-letter">B</span>
+                        <span class="option-text">{{ q.option_b }}</span>
+                    </label>
+                    <label class="option-card">
+                        <input type="radio" name="answer_{{ q.question_order }}" value="C" data-qnum="{{ loop.index }}">
+                        <span class="option-letter">C</span>
+                        <span class="option-text">{{ q.option_c }}</span>
+                    </label>
+                    <label class="option-card">
+                        <input type="radio" name="answer_{{ q.question_order }}" value="D" data-qnum="{{ loop.index }}">
+                        <span class="option-letter">D</span>
+                        <span class="option-text">{{ q.option_d }}</span>
+                    </label>
+                </div>
+            </div>
+        {% endfor %}
+
+        <!-- Navigation Controls -->
+        <div class="quiz-controls">
+            <button type="button" id="prevBtn" class="btn btn-secondary btn-lg">&larr; Previous</button>
+            <div class="controls-right">
+                <button type="button" id="nextBtn" class="btn btn-primary btn-lg">Next &rarr;</button>
+                <button type="submit" id="submitBtn" class="btn btn-emerald btn-lg">Finish &amp; Submit Quiz</button>
+            </div>
+        </div>
+    </form>
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script src="{{ url_for('static', filename='js/quiz.js') }}"></script>
+{% endblock %}

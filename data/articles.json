@@ -1,0 +1,226 @@
+{
+  "topics": [
+    {
+      "name": "Planets & Solar System",
+      "slug": "planets",
+      "description": "Explore terrestrial worlds, gas giants, dwarf planets, and the forces shaping our cosmic neighborhood.",
+      "nasa_query": "solar system planets",
+      "icon": "planet",
+      "accent_color": "#38BDF8"
+    },
+    {
+      "name": "Stars & Stellar Evolution",
+      "slug": "stars",
+      "description": "Discover how stars ignite in nebulae, fuse elements, and end as white dwarfs, neutron stars, or supernovae.",
+      "nasa_query": "nebula star formation",
+      "icon": "star",
+      "accent_color": "#FBBF24"
+    },
+    {
+      "name": "Galaxies & Cosmology",
+      "slug": "galaxies",
+      "description": "Journey across spiral galaxies, cosmic expansion, dark matter, and the origin of the universe.",
+      "nasa_query": "spiral galaxy hubble",
+      "icon": "galaxy",
+      "accent_color": "#A78BFA"
+    },
+    {
+      "name": "Black Holes & Relativity",
+      "slug": "black-holes",
+      "description": "Understand event horizons, warped spacetime, gravitational waves, and supermassive galactic cores.",
+      "nasa_query": "black hole accretion disk",
+      "icon": "black-hole",
+      "accent_color": "#F472B6"
+    },
+    {
+      "name": "Space Missions & Telescopes",
+      "slug": "space-missions",
+      "description": "Trace humanity's greatest voyages from Apollo and Voyager to JWST and modern lunar landers.",
+      "nasa_query": "james webb space telescope",
+      "icon": "rocket",
+      "accent_color": "#34D399"
+    }
+  ],
+  "articles": [
+    {
+      "topic_slug": "planets",
+      "difficulty": "Beginner",
+      "title": "Meet the Eight Planets of Our Solar System",
+      "summary": "An introduction to the Sun's family: four rocky inner planets and four giant outer worlds.",
+      "content": "Our Solar System formed about 4.6 billion years ago from a giant rotating cloud of gas and dust. At its center sits the Sun, holding eight planets in orbit through gravity.\n\nThe four inner planets—Mercury, Venus, Earth, and Mars—are called terrestrial planets because they have solid, rocky surfaces. Mercury is the closest to the Sun and the smallest, while Venus is the hottest planet due to its thick carbon dioxide atmosphere trapping heat. Earth is the only known world with liquid surface water and life, and Mars is famous for its iron-rich red dust and giant volcanoes.\n\nBeyond the Asteroid Belt lie the four outer giant planets. Jupiter and Saturn are gas giants made mostly of hydrogen and helium, famous for Jupiter's Great Red Spot and Saturn's bright icy rings. Uranus and Neptune are ice giants containing heavier elements like water, ammonia, and methane, giving them their pale blue colors.",
+      "key_facts": [
+        "There are 4 rocky inner planets and 4 giant outer planets.",
+        "Venus is hotter than Mercury because of a thick greenhouse atmosphere.",
+        "Jupiter is the largest planet; more than 1,300 Earths could fit inside it."
+      ]
+    },
+    {
+      "topic_slug": "planets",
+      "difficulty": "Intermediate",
+      "title": "Planetary Orbits, Moons, and Dwarf Worlds",
+      "summary": "How Kepler's laws govern planetary motion, plus the hidden worlds of the Kuiper Belt and giant moons.",
+      "content": "Planets do not travel in perfect circles; as Johannes Kepler discovered, they move along elliptical paths with the Sun at one focus. Planets closer to the Sun experience stronger gravity and move faster—Mercury completes an orbit in just 88 Earth days, whereas Neptune takes 165 Earth years.\n\nBeyond the planets themselves, moons reveal surprising diversity. Jupiter's Europa and Saturn's Enceladus hide vast liquid water oceans beneath icy crusts, making them top targets in the search for extraterrestrial microbial life. Saturn's largest moon, Titan, even has a thick nitrogen atmosphere and lakes of liquid methane.\n\nIn the icy outer rim beyond Neptune lies the Kuiper Belt, home to dwarf planets like Pluto, Eris, and Haumea. Unlike full planets, dwarf planets have enough mass to pull themselves into a round shape, but they have not cleared neighboring icy debris from their orbital zone.",
+      "key_facts": [
+        "Kepler's Third Law links a planet's orbital distance to its orbital period.",
+        "Europa and Enceladus host subsurface oceans warmed by tidal flexing.",
+        "Dwarf planets are round and orbit the Sun, but share their orbital path with other debris."
+      ]
+    },
+    {
+      "topic_slug": "planets",
+      "difficulty": "Advanced",
+      "title": "Exoplanets, Migration, and Atmospheric Characterization",
+      "summary": "How astronomers detect distant worlds around other stars and study their chemical fingerprints.",
+      "content": "Over 5,500 exoplanets—planets orbiting stars outside our Solar System—have been confirmed using specialized detection methods. The Transit Method watches for tiny periodic dips in a star's brightness as a planet crosses in front of it, revealing the planet's radius. The Radial Velocity (Doppler) Method measures tiny gravitational wobbles in the host star's light spectrum, allowing astronomers to estimate the planet's mass.\n\nSurprisingly, many exoplanet systems look nothing like ours. Astronomers discovered 'Hot Jupiters'—gas giants orbiting closer to their stars than Mercury is to our Sun—suggesting that young planets can migrate inward through protoplanetary disks via gravitational interactions.\n\nToday, observatories like the James Webb Space Telescope perform transmission spectroscopy: as starlight filters through a transiting exoplanet's atmosphere, molecules like water vapor, carbon dioxide, and methane absorb specific infrared wavelengths, allowing scientists to decode distant atmospheric chemistry.",
+      "key_facts": [
+        "Transit photometry measures planet size; radial velocity measures minimum mass.",
+        "Combining radius and mass yields bulk density, distinguishing rocky worlds from gas-rich sub-Neptunes.",
+        "Transmission spectroscopy detects atmospheric gases during planetary transits."
+      ]
+    },
+    {
+      "topic_slug": "stars",
+      "difficulty": "Beginner",
+      "title": "What Are Stars and How Do They Shine?",
+      "summary": "Learn how giant clouds of gas ignite into glowing spheres powered by nuclear fusion.",
+      "content": "A star is a massive, glowing ball of hot plasma held together by its own gravity. Stars are born inside vast, cold clouds of gas and dust called nebulae. When part of a nebula collapses under gravity, its core heats up until it becomes extraordinarily hot and dense.\n\nOnce the core reaches roughly 10 million Kelvin, nuclear fusion begins: hydrogen atoms slam together to form helium, releasing enormous amounts of energy as light and heat. This outward energy pushes back against gravity, keeping the star stable for millions or billions of years.\n\nStars come in different colors that reveal their surface temperatures. Cool stars glow red or orange, medium stars like our Sun appear yellow-white, and the hottest massive stars shine bright blue-white.",
+      "key_facts": [
+        "Stars are born inside giant clouds of gas and dust called nebulae.",
+        "Main-sequence stars shine by fusing hydrogen into helium in their cores.",
+        "Blue stars are the hottest, while red stars are the coolest."
+      ]
+    },
+    {
+      "topic_slug": "stars",
+      "difficulty": "Intermediate",
+      "title": "The Hertzsprung-Russell Diagram & Stellar Lifecycles",
+      "summary": "How a star's mass determines its brightness, lifespan, and dramatic final chapter.",
+      "content": "Astronomers classify stars using the Hertzsprung-Russell (H-R) diagram, which plots a star's luminosity (true brightness) against its surface temperature. Most stars—including our Sun—sit along a diagonal band called the Main Sequence.\n\nA star's mass is its destiny. Low-mass red dwarfs burn fuel so slowly that they can shine for trillions of years. Medium-mass stars like the Sun spend about 10 billion years on the Main Sequence before exhausting core hydrogen, swelling into Red Giants, and gently shedding their outer layers into a glowing Planetary Nebula—leaving behind a dense Earth-sized White Dwarf.\n\nHigh-mass stars (over 8 times the Sun's mass) burn through fuel in just millions of years, swelling into Supergiants that fuse heavier elements up to iron before exploding violently as core-collapse Supernovae.",
+      "key_facts": [
+        "The H-R diagram plots stellar luminosity against surface temperature.",
+        "Massive stars shine much brighter but live far shorter lives than small stars.",
+        "Sun-like stars end as White Dwarfs; massive stars end in Supernovae."
+      ]
+    },
+    {
+      "topic_slug": "stars",
+      "difficulty": "Advanced",
+      "title": "Fusion Limits, Electron Degeneracy & Compact Remnants",
+      "summary": "The quantum physics holding dead stars together and the threshold that triggers stellar collapse.",
+      "content": "During a massive star's final stages, fusion builds an onion-like structure ending with an iron core. Unlike lighter elements, fusing iron consumes energy rather than releasing it. Within milliseconds, outward radiation pressure vanishes and gravity crushes the core inward.\n\nFor Sun-like stars, collapse halts thanks to electron degeneracy pressure—a quantum mechanical rule (Pauli Exclusion Principle) preventing electrons from occupying the same state. However, Subrahmanyan Chandrasekhar proved that a white dwarf cannot exceed roughly 1.44 solar masses (the Chandrasekhar Limit). Above this threshold, electron degeneracy fails.\n\nIn a core-collapse supernova, protons and electrons merge into neutrons, forming a city-sized Neutron Star supported by neutron degeneracy pressure. Rapidly spinning, magnetized neutron stars sweep radio beams across space like lighthouses and are observed as Pulsars.",
+      "key_facts": [
+        "Iron fusion absorbs energy, removing core support and triggering core collapse.",
+        "The Chandrasekhar Limit (~1.44 solar masses) is the maximum stable mass of a white dwarf.",
+        "Pulsars are rapidly rotating, highly magnetized neutron stars."
+      ]
+    },
+    {
+      "topic_slug": "galaxies",
+      "difficulty": "Beginner",
+      "title": "Islands of Stars: Exploring Galaxies",
+      "summary": "Understand what galaxies are, their main shapes, and our place inside the Milky Way.",
+      "content": "A galaxy is a colossal city of billions or even trillions of stars, gas, dust, and dark matter bound together by gravity. Our Solar System lives inside the Milky Way galaxy, sitting on a quiet spiral arm roughly 26,000 light-years from the galactic center.\n\nEdwin Hubble grouped galaxies into three main shapes. Spiral galaxies look like giant spinning pinwheels with bright arms full of young blue stars and dust. Elliptical galaxies look like smooth ovals or spheres packed mostly with older reddish stars. Irregular galaxies lack a clear shape, often twisted by close encounters with neighboring galaxies.\n\nOur nearest large galactic neighbor is the Andromeda Galaxy, located about 2.5 million light-years away—so far that its light takes 2.5 million years just to reach our eyes.",
+      "key_facts": [
+        "Our home galaxy is a barred spiral galaxy called the Milky Way.",
+        "The three main galaxy types are Spiral, Elliptical, and Irregular.",
+        "Andromeda is the closest major spiral galaxy to the Milky Way."
+      ]
+    },
+    {
+      "topic_slug": "galaxies",
+      "difficulty": "Intermediate",
+      "title": "The Expanding Universe & Redshift",
+      "summary": "How stretching light revealed that space itself is expanding—pointing back to the Big Bang.",
+      "content": "In the 1920s, Edwin Hubble made one of the greatest discoveries in science: nearly all distant galaxies are moving away from us, and the farther away a galaxy is, the faster it recedes. This relationship is known as Hubble's Law.\n\nAstronomers measure galactic motion using cosmological redshift. As space expands over billions of years, light waves traveling through space get stretched toward longer, redder wavelengths. By studying the spectrum of starlight, scientists calculate how fast galaxies are receding.\n\nTracing this cosmic expansion backward led to the Big Bang theory—indicating that roughly 13.8 billion years ago, the entire observable universe existed in an extraordinarily hot, dense state before expanding and cooling into atoms, stars, and galaxies.",
+      "key_facts": [
+        "Hubble's Law shows that recession velocity increases with distance.",
+        "Cosmological redshift happens because expanding space stretches light waves.",
+        "The universe is approximately 13.8 billion years old."
+      ]
+    },
+    {
+      "topic_slug": "galaxies",
+      "difficulty": "Advanced",
+      "title": "Cosmic Microwave Background, Dark Matter & Dark Energy",
+      "summary": "Exploring the invisible 95% of the cosmos and the oldest light in the universe.",
+      "content": "Everything we can see—stars, planets, nebulae, and humans—accounts for less than 5% of the universe's total energy budget. Galaxy rotation curves reveal that outer stars orbit far too quickly to be held together by visible matter alone, pointing to invisible Dark Matter (~27% of the universe), which interacts gravitationally without emitting or absorbing light.\n\nIn 1998, observations of distant Type Ia supernovae revealed an even greater surprise: cosmic expansion is not slowing down—it is accelerating. Physicists attribute this acceleration to Dark Energy (~68% of the universe), a mysterious repulsive property of space itself.\n\nOur strongest evidence for the early universe is the Cosmic Microwave Background (CMB): thermal relic radiation released 380,000 years after the Big Bang when the universe cooled enough for neutral atoms to form, now stretched into faint microwaves across the entire sky.",
+      "key_facts": [
+        "Normal atomic matter makes up less than 5% of the cosmos.",
+        "Flat galaxy rotation curves and gravitational lensing provide key evidence for Dark Matter.",
+        "The CMB is the oldest light in the universe, emitted ~380,000 years after the Big Bang."
+      ]
+    },
+    {
+      "topic_slug": "black-holes",
+      "difficulty": "Beginner",
+      "title": "Gravity Gone Extreme: What Is a Black Hole?",
+      "summary": "Discover why black holes trap even light, how they form, and how scientists spot them.",
+      "content": "A black hole is a region of space where gravity is so intensely strong that nothing—not even light—can escape once it crosses a boundary called the event horizon. Because no light leaves the inside, a black hole itself appears completely black.\n\nMost stellar black holes form when a very massive star runs out of fuel and collapses inward at the end of its life. Even though the star's mass gets squeezed into a tiny region, a black hole is not a giant cosmic vacuum cleaner; if you stay safely outside its event horizon, it pulls just like any normal star of the same mass.\n\nAstronomers detect black holes by watching how their gravity tugs on nearby stars or by spotting superheated gas spiraling around them in a bright glowing ring called an accretion disk.",
+      "key_facts": [
+        "The event horizon is the point of no return around a black hole.",
+        "Black holes do not suck in everything nearby unless matter gets very close.",
+        "Hot swirling gas around a black hole forms a bright accretion disk."
+      ]
+    },
+    {
+      "topic_slug": "black-holes",
+      "difficulty": "Intermediate",
+      "title": "Types of Black Holes & Einstein's Warped Spacetime",
+      "summary": "From stellar-mass remnants to galactic monsters, and how extreme gravity bends time.",
+      "content": "Black holes generally fall into two major observed families. Stellar-mass black holes contain roughly 5 to several dozen times our Sun's mass and are scattered throughout galaxies. Supermassive black holes are millions to billions of times heavier than the Sun and sit at the centers of nearly every large galaxy—including Sagittarius A* at the heart of our Milky Way.\n\nAlbert Einstein's General Theory of Relativity explains gravity not as an invisible rope, but as the curving of four-dimensional spacetime by mass. Near a black hole, spacetime bends dramatically, causing gravitational time dilation: a clock ticking near a black hole runs noticeably slower compared to a clock far away in space.\n\nExtreme gravity also bends passing starlight from background galaxies, acting like a giant magnifying glass in a phenomenon called gravitational lensing.",
+      "key_facts": [
+        "Sagittarius A* is the supermassive black hole at the Milky Way's center (~4 million solar masses).",
+        "Time passes slower in stronger gravitational fields (gravitational time dilation).",
+        "Gravitational lensing bends light paths around massive objects."
+      ]
+    },
+    {
+      "topic_slug": "black-holes",
+      "difficulty": "Advanced",
+      "title": "Schwarzschild Radius, Gravitational Waves & Hawking Radiation",
+      "summary": "The mathematics of event horizons, spacetime ripples detected by LIGO, and black hole thermodynamics.",
+      "content": "For a non-rotating black hole, the radius of its event horizon is given by the Schwarzschild radius: Rs = 2GM / c². Any mass compressed smaller than its Schwarzschild radius becomes a black hole. For Earth, this radius is less than 9 millimeters!\n\nWhen two black holes spiral together and merge, they shake the fabric of spacetime itself, sending out Gravitational Waves traveling at the speed of light. In 2015, the LIGO observatories made history by detecting ripples smaller than a proton's width from two colliding black holes 1.3 billion light-years away.\n\nCombining general relativity with quantum field theory, Stephen Hawking predicted in 1974 that black holes are not completely eternal: quantum fluctuations near the event horizon cause them to slowly emit thermal radiation (Hawking radiation) and gradually evaporate over unimaginable timescales.",
+      "key_facts": [
+        "The Schwarzschild radius scales linearly with mass (Rs = 2GM / c²).",
+        "LIGO detects gravitational waves from merging black holes and neutron stars.",
+        "Hawking radiation predicts that black holes slowly lose mass via quantum effects near the horizon."
+      ]
+    },
+    {
+      "topic_slug": "space-missions",
+      "difficulty": "Beginner",
+      "title": "Giant Leaps: Early Space Exploration",
+      "summary": "From Sputnik and Apollo 11 to robotic scouts venturing past the outer planets.",
+      "content": "The Space Age officially began in October 1957 when the Soviet Union launched Sputnik 1, the first artificial satellite to orbit Earth. Just four years later, Yuri Gagarin became the first human to travel into space.\n\nIn July 1969, NASA's Apollo 11 mission achieved one of humanity's greatest milestones when Neil Armstrong and Buzz Aldrin walked on the Moon while Michael Collins orbited above. Twelve astronauts walked on the lunar surface across six Apollo landings.\n\nBecause sending humans to distant planets is difficult and costly, robotic spacecraft became our cosmic explorers. Launched in 1977, Voyager 1 and Voyager 2 flew past the outer giant planets, sending back our first close-up images of Jupiter, Saturn, Uranus, and Neptune before continuing toward interstellar space.",
+      "key_facts": [
+        "Sputnik 1 (1957) was humanity's first artificial Earth satellite.",
+        "Apollo 11 landed the first humans on the Moon in July 1969.",
+        "Voyager 1 is now the farthest human-made object from Earth, operating in interstellar space."
+      ]
+    },
+    {
+      "topic_slug": "space-missions",
+      "difficulty": "Intermediate",
+      "title": "Space Telescopes & Robotic Planetary Explorers",
+      "summary": "Why putting telescopes in orbit transformed astronomy and how rovers explore Mars.",
+      "content": "Earth's atmosphere blurs starlight and blocks many wavelengths like ultraviolet and infrared radiation. Launching the Hubble Space Telescope into orbit in 1990 eliminated atmospheric blurring, delivering crystal-clear deep-field views of galaxies billions of light-years away.\n\nOn Mars, robotic rovers serve as mobile geology laboratories. NASA's Curiosity and Perseverance rovers study ancient lakebeds like Jezero Crater for signs of past habitability, while Perseverance even carried the Ingenuity helicopter—achieving the first powered flight on another planet.\n\nMeanwhile, the International Space Station (ISS) orbits Earth roughly 400 kilometers high at 28,000 km/h, serving as a continuous microgravity laboratory where astronauts from multiple nations live and run experiments.",
+      "key_facts": [
+        "Orbital telescopes avoid atmospheric distortion and blocked wavelengths.",
+        "NASA's Ingenuity helicopter achieved the first powered aerodynamic flight on another planet (Mars).",
+        "The ISS orbits Earth approximately 16 times every 24 hours."
+      ]
+    },
+    {
+      "topic_slug": "space-missions",
+      "difficulty": "Advanced",
+      "title": "JWST, Lagrange Points & Modern Deep-Space Architecture",
+      "summary": "Infrared cosmology at Sun-Earth L2, gravity assists, and precision lunar landings.",
+      "content": "Launched in December 2021, the James Webb Space Telescope (JWST) observes primarily in infrared light using a 6.5-meter gold-coated segmented mirror. Observing in infrared allows JWST to peer through thick dust clouds and detect light from the earliest galaxies—whose ultraviolet light has been stretched into infrared by cosmic expansion.\n\nRather than orbiting Earth, JWST orbits the Sun-Earth L2 Lagrange Point, about 1.5 million kilometers from Earth. At L2, gravitational forces and orbital motion balance so the telescope stays aligned with Earth, allowing its five-layer sunshield to continuously block heat from the Sun, Earth, and Moon.\n\nModern exploration is also increasingly global and efficient: missions use planetary gravity assists (slingshot maneuvers) to save propellant, while autonomous hazard-avoidance systems enabled India's Chandrayaan-3 (2023) to achieve the first soft landing near the Moon's south polar region.",
+      "key_facts": [
+        "JWST uses infrared optics at the Sun-Earth L2 point (~1.5 million km away) to study the early universe.",
+        "Gravity assists change a spacecraft's speed and trajectory without burning extra rocket fuel.",
+        "Chandrayaan-3 (2023) made India the first nation to soft-land near the lunar south pole."
+      ]
+    }
+  ]
+}

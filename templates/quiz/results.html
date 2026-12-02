@@ -1,0 +1,111 @@
+{% extends "base.html" %}
+
+{% block title %}Quiz Results — Stellar Archive{% endblock %}
+
+{% block content %}
+<div class="results-hero {% if attempt.passed %}results-pass{% else %}results-fail{% endif %}">
+    <div class="results-left">
+        <span class="pill-badge">{% if attempt.used_ai %}
+        <span class="pill-badge pill-ai">GEMINI AI GENERATED</span>
+        {% else %}
+        <span class="pill-badge">CURATED QUESTION BANK</span>
+        {% endif %}
+            {{ attempt.mode | upper }} &bull; {{ attempt.difficulty | upper }}</span>
+        <h1>
+            {% if attempt.passed %}
+                Mission Accomplished!
+            {% else %}
+                Keep Training, Explorer!
+            {% endif %}
+        </h1>
+        <p>
+            <strong>{{ attempt.topic_name }}</strong> &bull;
+            {% if attempt.passed %}
+                You cleared the 60% passing mark. Highest unlocked tier: <strong>{{ unlocked_level }}</strong>.
+            {% else %}
+                You need at least 60% to pass. Review the explanations below and try again!
+            {% endif %}
+        </p>
+        <div class="results-actions">
+            <a href="{{ url_for('quiz.hub', topic=attempt.topic_slug) }}" class="btn btn-primary btn-lg">Back to Quiz Hub</a>
+            <a href="{{ url_for('encyclopedia.topic_detail', slug=attempt.topic_slug, level=attempt.difficulty) }}" class="btn btn-secondary btn-lg">
+                Revise {{ attempt.difficulty }} Lesson
+            </a>
+        </div>
+    </div>
+
+    <div class="results-score-box">
+        <div class="score-big">{{ attempt.percentage }}%</div>
+        <div class="score-sub">{{ attempt.score }} / {{ attempt.total_questions }} Correct</div>
+        <div class="score-time">Time Taken: {{ time_formatted }}</div>
+    </div>
+</div>
+
+<section class="section-block">
+    <div class="section-header">
+        <h2>Answer Breakdown &amp; Explanations</h2>
+        <p>Review every question below to lock in the concepts.</p>
+    </div>
+
+    <div class="review-list">
+        {% for item in review_items %}
+            <div class="review-card {% if item.is_correct %}review-correct{% else %}review-wrong{% endif %}">
+                <div class="review-top">
+                    <span class="review-qnum">Question {{ item.question_order }}</span>
+                    {% if item.is_correct %}
+                        <span class="status-pill status-done">&#10003; Correct</span>
+                    {% else %}
+                        <span class="status-pill status-miss">&#10007; Incorrect</span>
+                    {% endif %}
+                </div>
+
+                <h3>{{ item.question_text }}</h3>
+
+                {% set options = {'A': item.option_a, 'B': item.option_b, 'C': item.option_c, 'D': item.option_d} %}
+                <div class="review-choices">
+                    <div>
+                        <span class="choice-label">Your Answer:</span>
+                        {% if item.selected_option %}
+                            <strong>{{ item.selected_option }}) {{ options[item.selected_option] }}</strong>
+                        {% else %}
+                            <em>Unanswered</em>
+                        {% endif %}
+                    </div>
+                    <div>
+                        <span class="choice-label">Correct Answer:</span>
+                        <strong class="text-emerald">{{ item.correct_option }}) {{ options[item.correct_option] }}</strong>
+                    </div>
+                </div>
+
+                <div class="review-explanation">
+                    <strong>Explanation:</strong> {{ item.explanation }}
+                </div>
+                
+                {% if not item.is_correct %}
+                        <div class="ai-explainer-wrap">
+                            {% if item.ai_feedback %}
+                                <div class="ai-feedback-box">
+                                    <strong>Astro AI Tutor:</strong> {{ item.ai_feedback }}
+                                </div>
+                            {% else %}
+                                <button
+                                    type="button"
+                                    class="btn btn-secondary btn-sm btn-explain-ai"
+                                    data-answer-id="{{ item.attempt_answer_id }}"
+                                >
+                                    &#10024; Ask AI: Why was my answer wrong?
+                                </button>
+                                <div class="ai-feedback-box" hidden></div>
+                            {% endif %}
+                        </div>
+                    {% endif %}
+            </div>
+        {% endfor %}
+    </div>
+</section>
+
+{% block extra_scripts %}
+<script src="{{ url_for('static', filename='js/quiz.js') }}"></script>
+{% endblock %}
+
+{% endblock %}
